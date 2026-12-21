@@ -166,6 +166,7 @@ function simulate(play) {
   const timeline = document.querySelector("#timeline");
   timeline.replaceChildren(track);
   document.querySelector("#order").textContent = result.order.map(job => job.name).join(" → ");
+
   // Round the displayed decimal average, including halfway values like 0.075.
   document.querySelector("#average").textContent = result.average.toLocaleString("en-US", {
     minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false
@@ -173,7 +174,10 @@ function simulate(play) {
   document.querySelector("#idle").textContent = result.idle;
   promptText.hidden = true;
   output.hidden = false;
+
+  // Show the first job again after scrolling a long schedule sideways.
   timeline.scrollLeft = 0;
+  document.querySelector(".timing-scroll").scrollLeft = 0;
 }
 
 // Browsers may accept tiny fractions even with step="1". Check the actual number.
