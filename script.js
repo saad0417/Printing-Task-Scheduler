@@ -163,17 +163,37 @@ function simulate(play) {
   const end = document.createElement("small");
   end.textContent = result.order.at(-1).finish;
   track.append(end);
-  document.querySelector("#timeline").replaceChildren(track);
+  const timeline = document.querySelector("#timeline");
+  timeline.replaceChildren(track);
   document.querySelector("#order").textContent = result.order.map(job => job.name).join(" → ");
-  document.querySelector("#average").textContent = result.average.toFixed(2);
+  // Round the displayed decimal average, including halfway values like 0.075.
+  document.querySelector("#average").textContent = result.average.toLocaleString("en-US", {
+    minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false
+  });
   document.querySelector("#idle").textContent = result.idle;
   promptText.hidden = true;
   output.hidden = false;
+  timeline.scrollLeft = 0;
 }
 
-// Only a valid form reaches this handler. One page takes one time unit.
+// Browsers may accept tiny fractions even with step="1". Check the actual number.
+function validNumbers(container) {
+  for (const input of container.querySelectorAll('input[type="number"]')) {
+    if (!input.reportValidity()) return false;
+    if (!Number.isInteger(input.valueAsNumber)) {
+      input.setCustomValidity("Enter a whole number.");
+      input.reportValidity();
+      input.setCustomValidity("");
+      return false;
+    }
+  }
+  return true;
+}
+
+// Add the new job only after all fields pass validation.
 form.onsubmit = event => {
   event.preventDefault();
+  if (!validNumbers(form)) return;
   const fields = form.elements;
   jobs.push({
     name: fields.jobName.value.trim(),
@@ -189,16 +209,13 @@ form.onsubmit = event => {
 
 // Ask the browser to flag any unfinished or invalid edit before running.
 run.onclick = () => {
-  const invalid = document.querySelector("#jobs input:invalid");
-  if (invalid) {
-    invalid.reportValidity();
-    return;
-  }
-
-  // Bring the new timeline into view on a phone.
+  if (!validNumbers(document.querySelector("#jobs"))) return;
   simulate(true);
-  if (window.innerWidth <= 850) {
-    document.querySelector(".results").scrollIntoView({ block: "nearest" });
+
+  // A long queue or stacked phone layout can put playback offscreen.
+  const results = document.querySelector(".results");
+  if (window.innerWidth <= 850 || results.getBoundingClientRect().top < 0) {
+    results.scrollIntoView({ block: "start" });
   }
 };
 

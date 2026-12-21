@@ -91,7 +91,7 @@ button:disabled { opacity: .45; cursor: default; }
 /* Keep the three job fields together above the add button. */
 form {
   display: grid;
-  grid-template-columns: 1.7fr 1fr .8fr;
+  grid-template-columns: 1.7fr minmax(82px, 1fr) minmax(82px, .8fr);
   gap: 12px 10px;
   margin: 22px 0;
 }
@@ -107,6 +107,7 @@ input, select {
   background: #ffffff70;
   font-size: 16px;
 }
+form input[type="number"] { padding-inline: 5px; }
 .add { grid-column: 1 / -1; background: #ffd1b680; color: var(--accent); }
 .add span { font: 21px Arial, sans-serif; }
 
@@ -121,7 +122,9 @@ td:first-child { font-weight: 600; overflow-wrap: anywhere; }
 
 /* Keep order menus and editable values aligned at every screen size. */
 .queue table { table-layout: fixed; }
-.queue th:first-child { width: 32%; }
+.queue th:first-child { width: auto; }
+.queue th:nth-child(2), .queue th:nth-child(3) { width: max(68px, 20%); }
+.queue th:nth-child(4) { width: 18%; }
 .queue th:last-child, #jobs td:last-child { width: 30px; padding: 0; }
 .queue td { height: 51px; }
 #jobs input, #jobs select {
@@ -212,7 +215,10 @@ small { position: absolute; bottom: -27px; left: 0; font-size: 14px; line-height
 /* Separate the execution sequence from the individual job timings. */
 .sequence { margin-bottom: 28px; font-size: 14px; overflow-wrap: anywhere; }
 #order { color: #343431; margin-left: 8px; font-weight: 600; }
+/* Keep large finish times readable without pushing the page sideways. */
+.timing-scroll { overflow-x: auto; }
 .results table { margin: 10px 0 4px; }
+.results td:first-child { min-width: 6em; }
 .summary p { flex: 1; border-top: 1px solid var(--line); padding-top: 17px; }
 .summary strong { margin-left: 7px; font-size: 23px; color: #262625; }
 
@@ -230,6 +236,12 @@ small { position: absolute; bottom: -27px; left: 0; font-size: 14px; line-height
   .queue td { height: max(40px, 7vh); }
   .actions, .summary { padding-top: 1.8vh; }
   #hint { margin-top: 6px; }
+}
+
+/* Fit all six digits of editable values in narrow queues. */
+@media (max-width: 1050px) {
+  #jobs input, #jobs select { font-size: 14px; }
+  .queue th:nth-child(2), .queue th:nth-child(3) { width: max(60px, 20%); }
 }
 
 /* Stack panels on smaller screens and keep touch controls easy to reach. */
@@ -260,7 +272,6 @@ small { position: absolute; bottom: -27px; left: 0; font-size: 14px; line-height
   #reset { padding: 0 12px; }
   .summary strong, #order { display: block; margin: 4px 0 0; }
   td:first-child::before { margin-right: 5px; }
-  #jobs input, #jobs select { font-size: 14px; }
   .queue td:first-child::before { width: 13px; height: 17px; }
 }
 

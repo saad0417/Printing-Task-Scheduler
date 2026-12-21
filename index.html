@@ -84,12 +84,14 @@
 
         <!-- List each job's timing and the totals for this run. -->
         <h2>Job timings</h2>
-        <table aria-label="Job timings in time units">
-          <thead>
-            <tr><th>Job</th><th>Arrival</th><th>Start</th><th>Finish</th><th>Wait</th></tr>
-          </thead>
-          <tbody id="timings"></tbody>
-        </table>
+        <div class="timing-scroll">
+          <table aria-label="Job timings in time units">
+            <thead>
+              <tr><th>Job</th><th>Arrival</th><th>Start</th><th>Finish</th><th>Wait</th></tr>
+            </thead>
+            <tbody id="timings"></tbody>
+          </table>
+        </div>
         <div class="summary">
           <p>Average wait <strong id="average"></strong></p>
           <p>Idle time <strong id="idle"></strong></p>
