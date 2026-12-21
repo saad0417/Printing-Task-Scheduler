@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 118">
+  <!-- Use a light casing, a dark front and a warm paper tray. -->
+  <defs>
+    <linearGradient id="case" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#cbc9c4"/>
+    </linearGradient>
+    <linearGradient id="front" x2=".2" y2="1">
+      <stop stop-color="#555552"/><stop offset="1" stop-color="#242423"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#cdcac3"/><stop offset=".48" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- A single sheet stands in the back feeder. -->
+  <ellipse cx="78" cy="100" rx="68" ry="6" fill="#332f22" opacity=".08"/>
+  <rect x="32" y="23" width="92" height="28" rx="5" fill="#43433f"/>
+  <rect x="40" y="4" width="76" height="44" rx="3" fill="#fff" stroke="#deddd6"/>
+  <path d="M50 15h23m-23 7h55m-55 6h44" stroke="#c6c4be" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- The power light sits above a recessed output slot. -->
+  <path d="M10 59 21 39Q24 33 31 33H125Q132 33 135 39L146 59" fill="url(#case)" stroke="#d2d0ca"/>
+  <rect x="9" y="51" width="138" height="47" rx="12" fill="url(#front)"/>
+  <rect x="119" y="60" width="13" height="4" rx="2" fill="#87e2bc"/>
+  <rect x="26" y="71" width="104" height="22" rx="6" fill="#181817"/>
+  <path d="M36 82h84l8 17q1 4-3 4H31q-4 0-3-4Z" fill="#db5b32"/>
+
+  <!-- The printed page curls out over the tray. -->
+  <path d="M42 79h72l7 30q1 3-3 3H38q-4 0-3-3Z" fill="url(#paper)" stroke="#282825" stroke-opacity=".1"/>
+  <path d="M51 91h22" stroke="#f38155" stroke-width="4" stroke-linecap="round"/>
+  <path d="M50 98h56m-57 6h42" stroke="#bab9b5" stroke-linecap="round" stroke-width="2.5"/>
+</svg>

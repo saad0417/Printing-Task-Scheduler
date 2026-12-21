@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Load only local files so the simulator also works offline. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printing Task Scheduler</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Introduce the scheduling rule and the single printer. -->
+  <header>
+    <div>
+      <h1>Printing Task Scheduler</h1>
+      <p>First come, first served (FCFS) <span>·</span> Non-preemptive</p>
+    </div>
+    <img src="printer.svg" width="156" height="118" alt="">
+  </header>
+
+  <main>
+    <!-- The user can set the queue order independently of arrival times. -->
+    <section class="queue">
+      <div class="heading">
+        <h2>Print queue <span id="count"></span></h2>
+        <button id="example">Load example</button>
+      </div>
+
+      <!-- Browser validation accepts whole times and positive page counts. -->
+      <form>
+        <label>Job name
+          <input name="jobName" placeholder="e.g. Invoice" required pattern=".*\S.*"
+                 title="Enter a job name with at least one visible character." maxlength="30">
+        </label>
+        <label>Arrival time
+          <input name="arrival" type="number" value="0" min="0" max="999999" step="1" required>
+        </label>
+        <label>Pages
+          <input name="pages" type="number" value="1" min="1" max="999999" step="1" required>
+        </label>
+        <button class="add"><span aria-hidden="true">+</span> Add job</button>
+      </form>
+
+      <!-- Edit the numeric fields or choose another position to swap jobs. -->
+      <table aria-label="Print queue">
+        <thead>
+          <tr><th>Job</th><th>Arrival</th><th>Pages</th><th>Order</th><th aria-label="Remove"></th></tr>
+        </thead>
+        <tbody id="jobs"></tbody>
+      </table>
+      <p id="hint">Use <strong>Order</strong> to swap jobs and break arrival ties.</p>
+      <p id="empty">No jobs in the queue.</p>
+
+      <!-- Run the current queue or clear it for a new example. -->
+      <div class="actions">
+        <button id="run">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="currentColor" d="M3 2.6Q3 1 4.6 1.8l9 5.3q1.3.9 0 1.8l-9 5.3Q3 15 3 13.4Z"/>
+          </svg>
+          Run simulation
+        </button>
+        <button id="reset">
+          <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 3v5h5M3.4 8A7 7 0 1 1 4 14" fill="none" stroke="currentColor"
+                  stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reset
+        </button>
+      </div>
+    </section>
+
+    <!-- Show a prompt whenever the queue has changed since the last run. -->
+    <section class="results" aria-label="Simulation results" aria-live="polite">
+      <div class="heading">
+        <h2>Gantt timeline</h2>
+        <p>1 page per time unit</p>
+      </div>
+      <p id="prompt"></p>
+
+      <!-- Draw the timeline and give the same order in plain text. -->
+      <div id="output" hidden>
+        <div id="timeline"></div>
+        <p class="sequence">Execution order <strong id="order"></strong></p>
+
+        <!-- List each job's timing and the totals for this run. -->
+        <h2>Job timings</h2>
+        <table aria-label="Job timings in time units">
+          <thead>
+            <tr><th>Job</th><th>Arrival</th><th>Start</th><th>Finish</th><th>Wait</th></tr>
+          </thead>
+          <tbody id="timings"></tbody>
+        </table>
+        <div class="summary">
+          <p>Average wait <strong id="average"></strong></p>
+          <p>Idle time <strong id="idle"></strong></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
