@@ -1,4 +1,3 @@
-/* Load the supplied font locally, even when opening the page offline. */
 @font-face {
   font-family: Hinato;
   src: url("Hinato.otf") format("opentype");
@@ -8,6 +7,7 @@
 /* Soft curved bands show through the frosted panels. */
 * { box-sizing: border-box; }
 body {
+  --queue-number-width: 68px;
   --muted: #524e49;
   --line: #453c301f;
   --accent: #9b3518;
@@ -30,7 +30,6 @@ h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.12; }
 h2 { font-size: 24px; }
 p, label, th, small { color: var(--muted); }
 
-/* Place the printer beside the title and align panel headings. */
 header, .heading, .actions, .summary {
   display: flex;
   align-items: center;
@@ -42,7 +41,7 @@ header span { margin: 0 5px; }
 .heading { min-height: 34px; }
 .heading p { font-size: 14px; }
 
-/* The two translucent panels grow together as more jobs are added. */
+/* Page layout and panel surfaces. */
 main { display: grid; grid-template-columns: 2fr 3fr; gap: 22px; }
 section {
   min-width: 0;
@@ -64,15 +63,14 @@ section, #output:not([hidden]) { display: flex; flex-direction: column; }
   font: 600 14px/1.4 Arial, sans-serif;
 }
 
-/* Give inputs and buttons consistent focus and press feedback. */
+/* Controls and focus styles. */
 button, input, select {
-  font: inherit;
-  color: inherit;
   border-radius: 12px;
   min-height: 42px;
 }
 button {
   display: flex;
+  color: inherit;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -88,7 +86,6 @@ button:disabled { opacity: .45; cursor: default; }
 :focus-visible { outline: 3px solid #b74a27; outline-offset: 2px; }
 #example { border: 0; color: var(--accent); background: none; min-height: 34px; padding: 0; font-size: 16px; }
 
-/* Keep the three job fields together above the add button. */
 form {
   display: grid;
   grid-template-columns: 1.7fr minmax(82px, 1fr) minmax(82px, .8fr);
@@ -105,6 +102,7 @@ input, select {
   box-shadow: 0 1px 2px #473b3214, inset 0 1px 3px #4b40250b;
   color: #262625;
   background: #ffffff70;
+  font: inherit;
   font-size: 16px;
 }
 form input[type="number"] { padding-inline: 5px; }
@@ -123,7 +121,7 @@ td:first-child { font-weight: 600; overflow-wrap: anywhere; }
 /* Keep order menus and editable values aligned at every screen size. */
 .queue table { table-layout: fixed; }
 .queue th:first-child { width: auto; }
-.queue th:nth-child(2), .queue th:nth-child(3) { width: max(68px, 20%); }
+.queue th:nth-child(2), .queue th:nth-child(3) { width: max(var(--queue-number-width), 20%); }
 .queue th:nth-child(4) { width: 18%; }
 .queue th:last-child, #jobs td:last-child { width: 30px; padding: 0; }
 .queue td { height: 51px; }
@@ -161,7 +159,6 @@ td:first-child::before {
   background: linear-gradient(#0003, #0003) right top / 40% 32% no-repeat, var(--color);
 }
 
-/* Keep run and reset just below the queue, level with the summary. */
 .actions, .summary { margin-top: auto; padding-top: 24px; gap: 12px; }
 .actions button { min-height: 48px; }
 #run { flex: 1; color: white; background: #252526ef; border-color: #25252670; }
@@ -212,10 +209,8 @@ small { position: absolute; bottom: -27px; left: 0; font-size: 14px; line-height
 }
 @keyframes print { to { transform: translateX(100%); } }
 
-/* Separate the execution sequence from the individual job timings. */
 .sequence { margin-bottom: 28px; font-size: 14px; overflow-wrap: anywhere; }
 #order { color: #343431; margin-left: 8px; font-weight: 600; }
-/* Keep large finish times readable without pushing the page sideways. */
 .timing-scroll { overflow-x: auto; }
 .results table { margin: 10px 0 4px; }
 .results td:first-child { min-width: 6em; }
@@ -241,7 +236,7 @@ small { position: absolute; bottom: -27px; left: 0; font-size: 14px; line-height
 /* Fit all six digits of editable values in narrow queues. */
 @media (max-width: 1050px) {
   #jobs input, #jobs select { font-size: 14px; }
-  .queue th:nth-child(2), .queue th:nth-child(3) { width: max(60px, 20%); }
+  body { --queue-number-width: 60px; }
 }
 
 /* Stack panels on smaller screens and keep touch controls easy to reach. */
